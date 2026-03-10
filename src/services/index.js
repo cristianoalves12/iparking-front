@@ -1,4 +1,4 @@
-const BASE_URL = 'https://iparking-app.herokuapp.com'
+const BASE_URL = 'http://localhost:3333'
 
 export const createUser = async data => {
   const res = await fetch(`${BASE_URL}/create/user`, {
@@ -28,4 +28,17 @@ export const createBusinnessRule = async data => {
   })
 
   return res
+}
+
+export const getBusinessRules = async () => {
+  const res = await fetch(`${BASE_URL}/rules`);
+  return await res.json();
+};
+
+export const getFixedTimeValue = async () => {
+  const res = await fetch(`${BASE_URL}/fixedtimevalue`, {
+    method: 'GET'
+  })
+
+  return await res.json()
 }

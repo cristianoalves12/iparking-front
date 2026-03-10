@@ -43,7 +43,7 @@ export const CONSTANTS = {
     CPF_LABEL: 'CPF',
     EMAIL: 'seumelhoremail@email.com',
     EMAIL_LABEL: 'Email',
-    NAME: 'Caio',
+    NAME: 'Cristiano',
     NAME_LABEL: 'Nome',
     PASSWORD: '********',
     PASSWORD_LABEL: 'Senha',

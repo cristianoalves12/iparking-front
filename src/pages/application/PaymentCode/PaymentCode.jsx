@@ -6,12 +6,27 @@ import { Link } from 'react-router-dom'
 import barcode from '../../../assets/barcode.svg'
 import { CONSTANTS } from '../../../utils/constants'
 import Home from '../../home/Home'
+import { getFixedTimeValue } from '../../../services';
+import { getBusinessRules } from '../../../services';
 
 export default function PaymentCode() {
   const [time, setTime] = useState(0);
   const [running, setRunning] = useState(true);
   const [exitTime, setExitTime] = useState("--:--");
   const [entryTime, setEntryTime] = useState();
+  const [fixedValue, setFixedValue] = useState(0);
+  const [fixedTime, setFixedTime] = useState(0);
+
+  useEffect(() => {
+    const fetchData = async () => {
+      const data = await getBusinessRules();
+
+      setFixedTime(Number(data[0].fixedTime));
+      setFixedValue(Number(data[0].fixedTimeValue));
+    };
+
+    fetchData();
+  }, []);
 
   useEffect(() => {
     let interval;
@@ -32,6 +47,15 @@ export default function PaymentCode() {
     setEntryTime(today.getHours() + ":" + (today.getMinutes()<10?'0':'')+ today.getMinutes());
   }, [])
 
+  const blockDuration = fixedTime * 60000;
+
+let price = 0;
+
+if (time >= blockDuration) {
+  const blocks = Math.floor(time / blockDuration);
+  price = blocks * fixedValue;
+}
+  
   return (
     <>
       <div className="modal fade" id="exampleModal" tabIndex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
@@ -64,7 +88,7 @@ export default function PaymentCode() {
                           <span>{("0" + Math.floor((time / 1000) % 60)).slice(-2)}</span>
             </p>
             <p>
-              Valor: <span>R$XX,XX</span>
+              Valor: <span>R$ {price.toFixed(2)}</span>
             </p>
           </div>
           <div className="buttons customer-actions flex-column h-100 gap-1">
